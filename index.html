@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thais Mainardes | Software Engineer | SQL & Dados | Full Stack</title>
+  <meta name="description" content="Thais Mainardes: Software Engineer, SQL & Dados, Full Stack. Estagiária de Dados & IA na Renault do Brasil, com 3 anos de experiência em TI. Curitiba - PR.">
+  <meta name="theme-color" content="#151518">
+  <link rel="canonical" href="https://thais-mainardes.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Prévia ao compartilhar o link (LinkedIn, WhatsApp, X...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thais-mainardes.github.io/">
+  <meta property="og:title" content="Thais Mainardes | Software Engineer">
+  <meta property="og:description" content="SQL & Dados • Full Stack • IA. Portfólio profissional e Modo Game.">
+  <meta property="og:image" content="https://thais-mainardes.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thais Mainardes | Software Engineer">
+  <meta name="twitter:description" content="SQL & Dados • Full Stack • IA. Portfólio profissional e Modo Game.">
+  <meta name="twitter:image" content="https://thais-mainardes.github.io/assets/og-image.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Thais Nathalia Venancio Mainardes","jobTitle":"Software Engineer","url":"https://thais-mainardes.github.io/","email":"mailto:thaismainardes0708@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Curitiba","addressRegion":"PR","addressCountry":"BR"},"worksFor":{"@type":"Organization","name":"Renault do Brasil"},"sameAs":["https://github.com/Thais-Mainardes","https://www.linkedin.com/in/thais-mainardes"],"knowsLanguage":["pt","en"]}
+  </script>
+
+  <!-- Aplica o tema salvo ANTES de pintar a página (evita "piscar" claro/escuro) -->
+  <script>try{var t=localStorage.getItem('theme');if(t==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script src="js/i18n.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/features.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Ícones declarados UMA vez e reutilizados com <use href="#i-..."> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2h8l4 4v16H6zM14 2v4h4M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+  </svg>
+
+  <!-- ===== ABAS: duas formas de ver o mesmo portfólio ===== -->
+  <div class="modebar" role="tablist" aria-label="Modo de visualização" data-i18n-attr="aria-label=aria.mode">
+    <button class="modetab" role="tab" id="tab-pro" aria-selected="true" aria-controls="pro-view" data-mode-go="pro">
+      <span aria-hidden="true">💼</span> <span data-i18n="tab.pro">Portfólio Profissional</span>
+    </button>
+    <button class="modetab" role="tab" id="tab-game" aria-selected="false" aria-controls="game-view" tabindex="-1" data-mode-go="game">
+      <span aria-hidden="true">🎮</span> <span data-i18n="tab.game">Modo Game</span> <span class="modetab__new" aria-hidden="true">PLAY</span>
+    </button>
+  </div>
+
+  <a class="skip-link" href="#home" data-i18n="aria.skip">Pular para o conteúdo</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div id="pro-view" role="tabpanel" aria-labelledby="tab-pro">
+  <header class="site-header">
+    <nav class="nav" aria-label="Principal" data-i18n-attr="aria-label=aria.nav">
+      <a class="nav__logo" href="#home">
+        Thais M.
+        <svg class="nav__hex" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="currentColor"/></svg>
+      </a>
+
+      <ul class="nav__menu" id="menu">
+        <li><a class="nav__link is-active" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#experiencia" data-i18n="nav.exp">Experiência</a></li>
+        <li><a class="nav__link" href="#habilidades" data-i18n="nav.skills">Habilidades</a></li>
+        <li><a class="nav__link" href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+        <li><a class="nav__link" href="#terminal" data-i18n="nav.terminal">Terminal</a></li>
+        <li><a class="nav__link" href="#contato" data-i18n="nav.contact">Contato</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <a class="nav__cv" href="assets/Curriculo_Thais_2026.pdf" target="_blank" rel="noopener" aria-label="Currículo (abre em nova aba)">
+          <svg width="18" height="18" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="nav.cv">Currículo</span>
+        </a>
+        <a class="btn btn--accent btn--sm nav__cta" href="#contato" data-i18n="nav.cta">Fale Comigo</a>
+        <button class="icon-btn" id="lang-toggle" type="button" aria-label="Mudar idioma para inglês">EN</button>
+        <button class="icon-btn icon-btn--theme" id="theme-toggle" type="button" aria-pressed="false" aria-label="Alternar entre tema escuro e claro" data-i18n-attr="aria-label=aria.theme">
+          <svg class="i-sun" width="18" height="18" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i-moon" width="18" height="18" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="nav__toggle" id="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== HOME: página de "zine" em 3 colunas ===== -->
+    <section id="home" class="spread" aria-labelledby="hero-titulo">
+      <i class="spread__tape spread__tape--a" aria-hidden="true"></i>
+      <i class="spread__tape spread__tape--b" aria-hidden="true"></i>
+      <svg class="doodle doodle--code" viewBox="0 0 120 80" aria-hidden="true"><path d="M44 18 14 40l30 22M76 18l30 22-30 22M68 10 52 70" /></svg>
+      <svg class="doodle doodle--star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v34M3 20h34M8 8l24 24M32 8 8 32" /></svg>
+
+      <div class="spread__grid">
+        <!-- COLUNA A -->
+        <div class="col col--a">
+          <h1 id="hero-titulo" class="spread__title" data-i18n="hero.title">Hey, aqui<br>Thais Mainardes</h1>
+          <p class="spread__focus" aria-hidden="true"><span data-i18n="hero.focus">Foco em</span> <span id="typed" class="spread__typed">Full Stack</span><span class="cursor"></span></p>
+
+          <div id="sobre" class="bio">
+            <p data-i18n="bio.1">Um prazer! Sou <span class="ul">Software Engineer</span>: estudante de Engenharia de Software e estagiária de Dados &amp; IA na Renault do Brasil, com <strong>3 anos de experiência</strong> na área de TI.</p>
+            <p data-i18n="bio.2">Tenho experiência com <span class="ul">SQL</span>, análise de dados, automação de processos e desenvolvimento <strong>Full Stack</strong> com Java/Spring Boot, Node.js e React.</p>
+          </div>
+
+          <div class="spread__cta">
+            <label class="visually-hidden" for="hero-select" data-i18n="aria.goto">Ir para uma seção</label>
+            <select id="hero-select" class="hero__select">
+              <option value="" selected disabled data-i18n="sel.placeholder">Ver meus projetos</option>
+              <option value="#projetos" data-i18n="sel.projects">Projetos</option>
+              <option value="#experiencia" data-i18n="sel.exp">Experiência e formação</option>
+              <option value="#habilidades" data-i18n="sel.skills">Habilidades</option>
+              <option value="#sobre" data-i18n="sel.about">Sobre mim</option>
+            </select>
+            <a class="btn btn--accent" href="#contato" data-i18n="cta.contact">Fale Comigo</a>
+            <a class="btn btn--outline" href="assets/Curriculo_Thais_2026.pdf" target="_blank" rel="noopener" data-i18n="cta.cv">📄 Ver Currículo</a>
+          </div>
+
+          <h2 class="label-title" data-i18n="lbl.edu">Formação</h2>
+          <ol class="entries" data-reveal>
+            <li><time>2025 - 2028</time><strong data-i18n="edu.1">Bacharelado em Engenharia de Software</strong><small data-i18n="edu.1s">Em andamento</small></li>
+            <li><time>2023 - 2025</time><strong data-i18n="edu.2">Técnico em Análise e Desenvolvimento de Sistemas</strong></li>
+          </ol>
+
+          <h2 class="label-title" data-i18n="lbl.langs">Principais linguagens</h2>
+          <ul class="langs" data-reveal>
+            <li><b class="lang lang--sql">SQL</b>SQL</li>
+            <li><b class="lang lang--py">Py</b>Python</li>
+            <li><b class="lang lang--java">Jv</b>Java</li>
+            <li><b class="lang lang--js">JS</b>JavaScript</li>
+            <li><b class="lang lang--ts">TS</b>TypeScript</li>
+            <li><b class="lang lang--cs">C#</b>C#</li>
+          </ul>
+          <a class="more-link" href="#habilidades" data-i18n="more.skills">ver todas as habilidades ↓</a>
+        </div>
+
+        <!-- COLUNA B -->
+        <div class="col col--b">
+          <div id="experiencia" class="exp">
+            <h2 class="label-title" data-i18n="lbl.exp">Experiência</h2>
+            <ol class="entries entries--exp" data-reveal>
+              <li>
+                <time datetime="2025-09">09/2025 - <span class="circ" data-i18n="time.now">Atual</span></time>
+                <strong data-i18n="exp.1.role">Estagiária em Dados &amp; IA</strong>
+                <span class="entries__org">Renault do Brasil</span>
+                <ul class="bullets">
+                  <li data-i18n="exp.1.b1">Análise de dados da cadeia de suprimentos e de fluxos logísticos.</li>
+                  <li data-i18n="exp.1.b2">Apoio aos processos de logística, identificando gargalos e oportunidades de melhoria.</li>
+                  <li data-i18n="exp.1.b3">Dashboards em Power BI e Excel para acompanhamento de indicadores.</li>
+                  <li data-i18n="exp.1.b4">Automação de processos com apoio de IA (Microsoft Copilot).</li>
+                </ul>
+              </li>
+              <li>
+                <time datetime="2024">2024 - 2025</time>
+                <strong data-i18n="exp.2.role">Aprendiz em Tecnologia da Informação</strong>
+                <span class="entries__org">Renault do Brasil</span>
+                <ul class="bullets">
+                  <li data-i18n="exp.2.b1">Desenvolvimento de sistemas internos para a área de TI.</li>
+                  <li data-i18n="exp.2.b2">Suporte técnico a usuários, equipamentos e sistemas em ambiente industrial (CVU).</li>
+                </ul>
+              </li>
+              <li>
+                <time data-i18n="time.2m">2 meses</time>
+                <strong data-i18n="exp.3.role">Assistente de T.I.</strong>
+                <span class="entries__org">Kingraf</span>
+                <ul class="bullets">
+                  <li data-i18n="exp.3.b1">Suporte técnico a usuários e computadores da empresa.</li>
+                  <li data-i18n="exp.3.b2">Operação de máquinas industriais de tintas.</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <h2 class="label-title" data-i18n="lbl.courses">Cursos</h2>
+          <!-- Selos: quando terminar um curso, troque a classe seal--progress por seal--done e o texto do status por o ano -->
+          <ul class="seals" data-reveal>
+            <li class="seal seal--progress"><b data-i18n="course.py">Python e Dados</b><small data-i18n="status.progress">EM ANDAMENTO</small></li>
+            <li class="seal seal--progress"><b data-i18n="course.ai">Inteligência Artificial</b><small>2025 - 2027</small></li>
+            <li class="seal seal--done"><b data-i18n="course.logic">Raciocínio Lógico</b><small>2023</small></li>
+          </ul>
+
+          <h2 class="label-title" data-i18n="lbl.idioms">Idiomas</h2>
+          <ul class="plain plain--hand" data-reveal>
+            <li data-i18n="idiom.pt">Português · <span class="ul">nativo</span></li>
+            <li data-i18n="idiom.en">Inglês · <span class="ul">fluente</span></li>
+          </ul>
+        </div>
+
+        <!-- COLUNA C: papel rasgado claro com colagem de adesivos -->
+        <aside class="paper" aria-label="Colagem e atalhos">
+          <div class="paper__in">
+            <div class="collage" aria-hidden="true">
+              <div class="halftone"></div>
+
+              <span class="stk stk--label" style="--x:5%;--y:4%;--w:34%;--r:-5deg;--i:0">CURITIBA · PR</span>
+
+              <span class="stk stk--ransom" style="--x:43%;--y:2%;--w:22%;--r:4deg;--i:1"><b>T</b><b>M</b></span>
+
+              <svg class="stk stk--bob" style="--x:68%;--y:2%;--w:27%;--r:6deg;--i:2" viewBox="0 0 110 100">
+                <g stroke="#fff" stroke-width="9" stroke-linejoin="round" fill="#fff"><path d="M18 40 12 6l30 18h26L98 6 92 40c4 8 6 16 6 24 0 20-20 32-43 32S12 84 12 64c0-8 2-16 6-24z"/></g>
+                <path d="M18 40 12 6l30 18h26L98 6 92 40c4 8 6 16 6 24 0 20-20 32-43 32S12 84 12 64c0-8 2-16 6-24z" fill="#f4f1ea" stroke="#1a1a1d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M18 14l1 18 12-8zM92 14l-1 18-12-8z" fill="#ff8fb8"/>
+                <rect x="20" y="46" width="30" height="18" rx="6" fill="#111"/><rect x="60" y="46" width="30" height="18" rx="6" fill="#111"/><path d="M50 52h10" stroke="#111" stroke-width="4"/>
+                <path d="M25 51l8 0M65 51l8 0" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+                <path d="M51 72h8l-4 5z" fill="#ff7ab8"/><path d="M55 77v4M47 83q4 3 8-2 4 5 8 2" fill="none" stroke="#1a1a1d" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M6 70h14M6 78l14-4M104 70H90M104 78 90 74" stroke="#1a1a1d" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+
+              <span class="stk stk--term" style="--x:4%;--y:19%;--w:46%;--r:-5deg;--i:3">
+                <span class="stk__dots"><i></i><i></i><i></i></span>
+                <span class="stk__code">&gt; hello_world()<br><em data-i18n="stk.code">// pronta pra codar</em></span>
+              </span>
+
+              <svg class="stk" style="--x:55%;--y:27%;--w:13%;--r:-8deg;--i:4" viewBox="0 0 60 60">
+                <circle cx="30" cy="30" r="27" fill="#fff"/><circle cx="30" cy="30" r="23" fill="#FFD60A" stroke="#1a1a1d" stroke-width="2.5"/>
+                <circle cx="22" cy="25" r="3" fill="#1a1a1d"/><circle cx="38" cy="25" r="3" fill="#1a1a1d"/><path d="M17 35q13 14 26 0" fill="none" stroke="#1a1a1d" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+
+              <svg class="stk" style="--x:74%;--y:29%;--w:14%;--r:8deg;--i:5" viewBox="0 0 11 10" shape-rendering="crispEdges">
+                <path d="M1 0h3v1h1v1h1V1h1V0h3v1h1v3h-1v1h-1v1h-1v1h-1v1H6v1H5V9H4V8H3V7H2V6H1V5H0V1h1z" fill="#fff" transform="translate(0 0)"/>
+                <path d="M2 1h2v1h1v1h1V2h1V1h2v2H9v1H8v1H7v1H6v1H5V7H4V6H3V5H2V4H1V2h1z" fill="#ff5fa2"/>
+              </svg>
+
+              <span class="stk stk--tag" style="--x:13%;--y:44%;--w:64%;--r:-4deg;--i:6">
+                <i class="tape tape--tag"></i>
+                <span class="stk__tagtop">HELLO I'M</span>
+                <span class="stk__tagbody"><span class="hand">Software Engineer</span><small data-i18n="stk.tag">SQL &amp; Dados · Full Stack</small></span>
+              </span>
+
+              <span class="stk stk--gang" style="--x:4%;--y:74%;--w:40%;--r:-9deg;--i:7">dev gang</span>
+
+              <svg class="stk" style="--x:80%;--y:52%;--w:11%;--r:10deg;--i:8" viewBox="0 0 40 40"><path d="M20 2c1 10 8 17 18 18-10 1-17 8-18 18-1-10-8-17-18-18 10-1 17-8 18-18z" fill="#FFD60A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+              <svg class="stk" style="--x:2%;--y:41%;--w:8%;--r:-12deg;--i:9" viewBox="0 0 40 40"><path d="M20 2c1 10 8 17 18 18-10 1-17 8-18 18-1-10-8-17-18-18 10-1 17-8 18-18z" fill="#8b7cf6" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+
+              <span class="stk stk--badge" style="--x:76%;--y:66%;--w:18%;--r:8deg;--i:10">&lt;/&gt;</span>
+            </div>
+
+            <div class="unlocks" id="unlocks">
+              <p class="unlocks__title"><strong data-i18n="unl.title">Adesivos do jogo</strong> <span id="unl-count" class="unlocks__count">0/57</span></p>
+              <ul class="unlocks__list">
+                <li class="unl" data-need="10" data-key="unl.s1"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h15v9a6 6 0 0 1-6 6h-3a6 6 0 0 1-6-6zM22 13h2a3 3 0 0 1 0 7h-2M11 5c0 2 2 2 2 4M16 5c0 2 2 2 2 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+                <li class="unl" data-need="25" data-key="unl.s2"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c5 4 6 10 5 17h-10c-1-7 0-13 5-17zM11 20l-4 5 5-1M21 20l4 5-5-1M16 22v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="12" r="2.2" fill="currentColor"/></svg></li>
+                <li class="unl" data-need="40" data-key="unl.s3"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v7a7 7 0 0 1-14 0zM9 8H4c0 5 2 7 5 7M23 8h5c0 5-2 7-5 7M16 19v5M11 27h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+                <li class="unl" data-need="57" data-key="unl.s4"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24l2-14 6 7 4-10 4 10 6-7 2 14zM4 28h24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+              </ul>
+              <p class="unlocks__hint" data-i18n="unl.hint">Colete moedas no Modo Game para liberar.</p>
+            </div>
+
+            <div class="paper__links">
+              <a class="proof" href="https://github.com/Thais-Mainardes?tab=repositories" target="_blank" rel="noopener">
+                <svg class="proof__icon" width="26" height="26" aria-hidden="true"><use href="#i-github"/></svg>
+                <span><strong>GitHub Projects</strong><small id="repo-count" data-i18n="proof.cta">Ver repositórios</small></span>
+              </a>
+              <button class="hero__game" type="button" data-mode-go="game" data-i18n="btn.game">🎮 Prefere jogar? Abra o <strong>Modo Game</strong></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== HABILIDADES ===== -->
+    <section id="habilidades" class="section section--alt" aria-labelledby="hab-titulo">
+      <div class="container">
+        <h2 id="hab-titulo" class="section__title" data-i18n="sec.skills">Habilidades</h2>
+        <div class="skills">
+          <article class="skill-box spot" data-reveal><h3 data-i18n="skill.lang">Linguagens</h3>
+            <ul class="chips"><li>SQL</li><li>Python</li><li>Java</li><li>JavaScript</li><li>TypeScript</li><li>C#</li></ul></article>
+          <article class="skill-box spot" data-reveal><h3 data-i18n="skill.back">Back-end</h3>
+            <ul class="chips"><li>Spring Boot</li><li>Node.js</li><li>Express.js</li><li>APIs REST</li><li>Microsserviços</li></ul></article>
+          <article class="skill-box spot" data-reveal><h3 data-i18n="skill.front">Front-end</h3>
+            <ul class="chips"><li>React</li><li>HTML5</li><li>CSS3</li><li>Tailwind</li></ul></article>
+          <article class="skill-box spot" data-reveal><h3 data-i18n="skill.cloud">Cloud &amp; DevOps</h3>
+            <ul class="chips"><li>Azure</li><li>AWS</li><li>Docker</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li><li>Git</li><li>Grafana</li></ul></article>
+          <article class="skill-box spot" data-reveal><h3 data-i18n="skill.data">Dados &amp; IA</h3>
+            <ul class="chips"><li>Power BI</li><li>Looker</li><li>Excel</li><li>Microsoft Copilot</li></ul></article>
+          <article class="skill-box spot" data-reveal><h3 data-i18n="skill.method">Metodologias</h3>
+            <ul class="chips"><li>Scrum</li><li>Agile</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJETOS (iguais ao currículo; "Ver detalhes" abre uma janela) ===== -->
+    <section id="projetos" class="section" aria-labelledby="proj-titulo">
+      <div class="container">
+        <h2 id="proj-titulo" class="section__title" data-i18n="sec.projects">Projetos</h2>
+        <div id="projects-grid" class="projects">
+          <article class="project spot" data-reveal>
+            <h3>Jarvis – IA Pessoal</h3>
+            <p data-i18n="p.jarvis.desc">Assistente de inteligência artificial pessoal em Python, em desenvolvimento.</p>
+            <ul class="chips"><li>Python</li><li>IA</li></ul>
+            <div class="project__actions"><button class="btn btn--accent btn--sm" type="button" data-dialog="dlg-jarvis" data-i18n="btn.details">Ver detalhes</button></div>
+          </article>
+          <article class="project spot" data-reveal>
+            <h3>Smart Stock Manager</h3>
+            <p data-i18n="p.smart.desc">Sistema de gestão de estoque em HTML, CSS e JavaScript, com IA em Python em desenvolvimento.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
+            <div class="project__actions">
+              <button class="btn btn--accent btn--sm" type="button" data-dialog="dlg-smart" data-i18n="btn.details">Ver detalhes</button>
+              <a class="btn btn--ghost btn--sm" href="https://github.com/Thais-Mainardes/Smart-stock-manager" target="_blank" rel="noopener" data-i18n="btn.code">Ver código</a>
+            </div>
+          </article>
+          <article class="project spot" data-reveal>
+            <h3>Portfólio Pessoal</h3>
+            <p data-i18n="p.port.desc">Site responsivo em HTML, CSS e JavaScript (código em TypeScript), publicado no GitHub Pages, com projetos, experiência, contato e um modo game.</p>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>TypeScript</li><li>GitHub Pages</li></ul>
+            <div class="project__actions"><button class="btn btn--accent btn--sm" type="button" data-dialog="dlg-port" data-i18n="btn.details">Ver detalhes</button></div>
+          </article>
+        </div>
+
+        <!-- GitHub ao vivo: tudo preenchido pelo JavaScript com dados públicos -->
+        <div class="gh" id="gh" data-reveal hidden>
+          <h3 class="gh__title" data-i18n="gh.title">GitHub, ao vivo</h3>
+          <ul class="gh__stats">
+            <li><strong id="gh-repos">–</strong> <span data-i18n="gh.repos">repositórios</span></li>
+            <li><strong id="gh-followers">–</strong> <span data-i18n="gh.followers">seguidores</span></li>
+            <li><strong id="gh-stars">–</strong> <span data-i18n="gh.stars">estrelas</span></li>
+          </ul>
+          <div class="gh__cols">
+            <div>
+              <h4 data-i18n="gh.langs">Linguagens mais usadas</h4>
+              <div class="gh__bar" id="gh-bar" role="img" aria-label="Linguagens"></div>
+              <ul class="gh__legend" id="gh-legend"></ul>
+            </div>
+            <div>
+              <h4 data-i18n="gh.activity">Atividade recente (~3 meses)</h4>
+              <div class="gh__heat" id="gh-heat" role="img" aria-label="Atividade"></div>
+              <p class="gh__scale"><span data-i18n="gh.less">menos</span> <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> <span data-i18n="gh.more">mais</span></p>
+            </div>
+          </div>
+        </div>
+        <p class="gh__fail" id="gh-fail" hidden></p>
+
+        <div class="projects__more">
+          <a class="btn btn--outline" href="https://github.com/Thais-Mainardes?tab=repositories" target="_blank" rel="noopener" data-i18n="btn.allrepos">Ver todos os repos</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TERMINAL ===== -->
+    <section id="terminal" class="section section--alt" aria-labelledby="term-titulo">
+      <div class="container">
+        <h2 id="term-titulo" class="section__title" data-i18n="sec.terminal">Terminal</h2>
+        <p class="term__lead" data-i18n="term.lead">Prefere explorar digitando? Teste <code>help</code>.</p>
+        <div class="term" id="term">
+          <div class="term__bar" aria-hidden="true"><i></i><i></i><i></i><span>thais@portfolio: ~</span></div>
+          <div class="term__out" id="term-out" role="log" aria-live="polite" tabindex="0"></div>
+          <form class="term__form" id="term-form" autocomplete="off">
+            <label for="term-in"><span aria-hidden="true">$</span><span class="visually-hidden" data-i18n="term.label">Comando</span></label>
+            <input id="term-in" name="cmd" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="help">
+          </form>
+        </div>
+        <div class="term__quick" id="term-quick" role="group" aria-label="Atalhos">
+          <button type="button" data-cmd="help">help</button><button type="button" data-cmd="about">about</button><button type="button" data-cmd="skills">skills</button>
+          <button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="contact">contact</button><button type="button" data-cmd="game">game</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section id="contato" class="section" aria-labelledby="cont-titulo">
+      <div class="container">
+        <h2 id="cont-titulo" class="section__title" data-i18n="sec.contact">Contato</h2>
+
+        <a class="cv-card" href="assets/Curriculo_Thais_2026.pdf" target="_blank" rel="noopener" data-reveal>
+          <svg width="44" height="44" aria-hidden="true"><use href="#i-doc"/></svg>
+          <span><strong data-i18n="cv.strong">Baixar CV</strong><small data-i18n="cv.small">Currículo completo em PDF · abre em nova aba</small></span>
+          <span class="cv-card__arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="contact-actions" data-reveal>
+          <a class="btn btn--wa" id="btn-wa" href="https://wa.me/5541996595585" target="_blank" rel="noopener"><span aria-hidden="true">💬</span> <span data-i18n="act.wa">Conversar no WhatsApp</span></a>
+          <a class="btn btn--accent" id="btn-schedule" href="mailto:thaismainardes0708@gmail.com"><span aria-hidden="true">📅</span> <span data-i18n="act.schedule">Agendar conversa</span></a>
+          <a class="btn btn--outline" href="https://www.linkedin.com/in/thais-mainardes" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <div class="contact-cards">
+          <a class="card contact-card spot" href="mailto:thaismainardes0708@gmail.com" data-reveal><span>E-mail</span><strong>thaismainardes0708@gmail.com</strong></a>
+          <a class="card contact-card spot" href="tel:+5541996595585" data-reveal><span data-i18n="lbl.phone">Telefone</span><strong>(41) 9 9659-5585</strong></a>
+          <a class="card contact-card spot" href="https://www.linkedin.com/in/thais-mainardes" target="_blank" rel="noopener" data-reveal><span>LinkedIn</span><strong>in/thais-mainardes</strong></a>
+          <a class="card contact-card spot" href="https://github.com/Thais-Mainardes?tab=repositories" target="_blank" rel="noopener" data-reveal><span>GitHub</span><strong>Thais-Mainardes</strong></a>
+        </div>
+
+        <form id="contact-form" class="form card" novalidate data-reveal>
+          <label for="nome" data-i18n="f.name">Seu nome</label>
+          <input id="nome" name="nome" autocomplete="name" required>
+          <p class="form__error" data-error-for="nome" role="alert"></p>
+
+          <label for="email" data-i18n="f.email">Seu e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <p class="form__error" data-error-for="email" role="alert"></p>
+
+          <label for="mensagem" data-i18n="f.msg">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" required></textarea>
+          <p class="form__error" data-error-for="mensagem" role="alert"></p>
+
+          <button class="btn btn--accent" type="submit" data-i18n="f.send">Enviar mensagem</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© <span id="year"></span> Thais Nathalia Venancio Mainardes · Curitiba - PR</p></footer>
+
+  <!-- ===== JANELAS DOS PROJETOS (elemento <dialog> nativo: Esc fecha, foco preso, acessível) ===== -->
+  <dialog class="pdialog" id="dlg-jarvis" aria-labelledby="dlg-jarvis-t">
+    <form method="dialog" class="pdialog__x"><button aria-label="Fechar" data-i18n-attr="aria-label=dlg.close">✕</button></form>
+    <div class="pdialog__shot" data-shot="img/projetos/jarvis.png"><div class="mock"><span class="mock__bar"><i></i><i></i><i></i></span><b>Jarvis</b><em data-i18n="dlg.preview">Prévia</em></div></div>
+    <h3 id="dlg-jarvis-t">Jarvis – IA Pessoal</h3>
+    <p class="pdialog__meta"><span data-i18n="dlg.status">Status</span>: <strong data-i18n="dlg.inprogress">Em desenvolvimento</strong></p>
+    <p class="pdialog__meta"><span data-i18n="dlg.stack">Stack</span>: <span class="chips"><span>Python</span><span>IA</span></span></p>
+    <h4 data-i18n="dlg.highlights">Destaques</h4>
+    <ul class="bullets"><li data-i18n="jarvis.h1">Assistente de IA pessoal feito em Python.</li><li data-i18n="jarvis.h2">Projeto próprio, em desenvolvimento.</li></ul>
+  </dialog>
+
+  <dialog class="pdialog" id="dlg-smart" aria-labelledby="dlg-smart-t">
+    <form method="dialog" class="pdialog__x"><button aria-label="Fechar" data-i18n-attr="aria-label=dlg.close">✕</button></form>
+    <div class="pdialog__shot" data-shot="img/projetos/smart-stock.png"><div class="mock"><span class="mock__bar"><i></i><i></i><i></i></span><b>Smart Stock Manager</b><em data-i18n="dlg.preview">Prévia</em></div></div>
+    <h3 id="dlg-smart-t">Smart Stock Manager</h3>
+    <p class="pdialog__meta"><span data-i18n="dlg.status">Status</span>: <strong data-i18n="dlg.inprogress">Em desenvolvimento</strong></p>
+    <p class="pdialog__meta"><span data-i18n="dlg.stack">Stack</span>: <span class="chips"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span></span></p>
+    <h4 data-i18n="dlg.highlights">Destaques</h4>
+    <ul class="bullets"><li data-i18n="smart.h1">Sistema de gestão de estoque.</li><li data-i18n="smart.h2">Front-end em HTML, CSS e JavaScript.</li><li data-i18n="smart.h3">Integração com IA em Python em desenvolvimento.</li></ul>
+    <div class="pdialog__links"><a class="btn btn--accent btn--sm" href="https://github.com/Thais-Mainardes/Smart-stock-manager" target="_blank" rel="noopener" data-i18n="btn.code">Ver código</a></div>
+  </dialog>
+
+  <dialog class="pdialog" id="dlg-port" aria-labelledby="dlg-port-t">
+    <form method="dialog" class="pdialog__x"><button aria-label="Fechar" data-i18n-attr="aria-label=dlg.close">✕</button></form>
+    <div class="pdialog__shot" data-shot="img/projetos/portfolio.png"><div class="mock"><span class="mock__bar"><i></i><i></i><i></i></span><b>Portfólio Pessoal</b><em data-i18n="dlg.preview">Prévia</em></div></div>
+    <h3 id="dlg-port-t">Portfólio Pessoal</h3>
+    <p class="pdialog__meta"><span data-i18n="dlg.status">Status</span>: <strong data-i18n="dlg.live">No ar (você está nele!)</strong></p>
+    <p class="pdialog__meta"><span data-i18n="dlg.stack">Stack</span>: <span class="chips"><span>HTML</span><span>CSS</span><span>TypeScript</span><span>Canvas</span><span>GitHub Pages</span></span></p>
+    <h4 data-i18n="dlg.highlights">Destaques</h4>
+    <ul class="bullets"><li data-i18n="port.h1">HTML, CSS e JavaScript puro, com o código escrito em TypeScript.</li><li data-i18n="port.h2">Dois modos em um site: este portfólio profissional e um jogo pixel art (Canvas).</li><li data-i18n="port.h3">Bilíngue (PT/EN), temas claro e escuro, terminal interativo e dados do GitHub ao vivo.</li></ul>
+  </dialog>
+  </div>
+
+  <!-- O jogo vive em uma página própria (game/index.html) e só é carregado quando a aba é aberta -->
+  <div id="game-view" role="tabpanel" aria-labelledby="tab-game" hidden>
+    <iframe id="game-frame" title="Portfólio em formato de jogo" data-src="game/index.html" allow="fullscreen; autoplay" allowfullscreen></iframe>
+  </div>
+</body>
+</html>

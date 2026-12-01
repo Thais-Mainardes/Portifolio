@@ -1,0 +1,3 @@
+Coloque aqui as capturas de tela dos projetos (PNG, ~1200x700):
+  jarvis.png   smart-stock.png   portfolio.png
+Quando o arquivo existe, a janela "Ver detalhes" mostra a imagem; se não existir, mostra uma prévia desenhada.

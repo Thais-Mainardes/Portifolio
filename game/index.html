@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thais Mainardes | Portfólio em Modo Game</title>
+  <meta name="description" content="Portfólio interativo em formato de jogo: ande pelo mapa e conheça a trajetória de Thais Mainardes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Press Start 2P = fonte dos títulos/HUD · VT323 = fonte dos textos das janelas -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <noscript><p style="padding:2rem;color:#fff">Este modo precisa de JavaScript. Veja o <a href="../index.html" style="color:#FFD60A">portfólio profissional</a>.</p></noscript>
+
+  <div class="stage" id="stage">
+    <!-- O mundo do jogo: resolução lógica 320x180, ampliada pelo CSS sem borrar (pixel art) -->
+    <canvas id="screen" width="320" height="180" role="img"
+            aria-label="Jogo de plataforma em pixel art. Use as setas para andar e a tecla E para abrir as estações com o currículo." data-pt-aria="Jogo de plataforma em pixel art. Use as setas para andar e a tecla E para abrir as estações com o currículo." data-en-aria="Pixel art platformer. Use the arrow keys to walk and the E key to open the stations with the résumé."></canvas>
+
+    <!-- HUD: estilo placar de videogame -->
+    <div class="hud" id="hud" hidden>
+      <div class="hud__left">
+        <p><span id="hud-title">XP: FULL STACK | LEVEL</span> <b id="hud-level">01</b></p>
+        <p class="hud__sub"><span id="hud-sub1">MOEDAS</span> <b id="hud-coins">00</b>/<span id="hud-total">00</span><span id="hud-lives-wrap" hidden> | <span id="hud-sub2">VIDAS</span> <b id="hud-lives">3</b></span></p>
+      </div>
+      <div class="hud__right">
+        <span class="heart" aria-hidden="true"></span>
+        <div class="bar" role="progressbar" aria-label="Missões concluídas" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><i id="hud-bar"></i></div>
+        <span>PLAYER 01</span>
+      </div>
+      <div class="hud__tools">
+        <button class="tool" id="btn-sound" type="button" aria-pressed="true" aria-label="Som ligado" data-pt="SOM" data-en="SFX">SOM</button>
+        <button class="tool" id="btn-music" type="button" aria-pressed="true" aria-label="Música ligada" data-pt="MÚSICA" data-en="MUSIC">MÚSICA</button>
+        <button class="tool" id="btn-ach" type="button" aria-label="Conquistas" data-pt-aria="Conquistas" data-en-aria="Achievements" data-pt="TROFÉUS" data-en="TROPHIES">TROFÉUS</button>
+        <button class="tool" id="btn-full" type="button" aria-label="Tela cheia" data-pt-aria="Tela cheia" data-en-aria="Fullscreen">[ ]</button>
+      </div>
+      <p class="hint" id="hint" data-pt="SETAS: MOVER &nbsp;|&nbsp; ESPAÇO: PULAR &nbsp;|&nbsp; E: ABRIR &nbsp;|&nbsp; M: MÚSICA" data-en="ARROWS: MOVE &nbsp;|&nbsp; SPACE: JUMP &nbsp;|&nbsp; E: OPEN &nbsp;|&nbsp; M: MUSIC">SETAS: MOVER &nbsp;|&nbsp; ESPAÇO: PULAR &nbsp;|&nbsp; E: ABRIR &nbsp;|&nbsp; M: MÚSICA</p>
+    </div>
+
+    <!-- Tela inicial (igual à referência: moldura verde + START) -->
+    <div class="title" id="title">
+      <div class="title__frame">
+        <p class="title__year">2026</p>
+        <h1 class="title__name">PORTFOLIO</h1>
+        <button class="pbtn pbtn--start" id="btn-start" type="button">START</button>
+        <p class="title__sub">THAIS MAINARDES | SOFTWARE ENGINEER</p>
+      </div>
+    </div>
+
+    <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+    <!-- Janela rosa retrô onde o conteúdo de cada estação aparece -->
+    <section class="win" id="win" role="dialog" aria-modal="true" aria-labelledby="win-title" hidden>
+      <header class="win__bar">
+        <span class="win__dots" aria-hidden="true"></span>
+        <h2 id="win-title">...</h2>
+        <button class="win__close" id="win-close" type="button" aria-label="Fechar (Esc)">X</button>
+      </header>
+      <div class="win__body" id="win-body"></div>
+      <footer class="win__foot"><button class="pbtn" id="win-ok" type="button">CONTINUAR</button></footer>
+    </section>
+
+    <!-- Controles de toque (só aparecem em celular/tablet) -->
+    <div class="touch" id="touch">
+      <div class="touch__pad">
+        <button class="tbtn" data-key="left" aria-label="Esquerda">&lt;</button>
+        <button class="tbtn" data-key="right" aria-label="Direita">&gt;</button>
+      </div>
+      <div class="touch__pad">
+        <button class="tbtn tbtn--act" data-key="act" aria-label="Abrir">OK</button>
+        <button class="tbtn tbtn--jump" data-key="jump" aria-label="Pular">^</button>
+      </div>
+    </div>
+
+    <a class="skip" id="skip" href="../index.html" data-pt="Ver portfólio profissional" data-en="View professional portfolio">Ver portfólio profissional</a>
+
+    <!-- Só aparece em celular na vertical: o jogo é widescreen e fica melhor deitado -->
+    <div class="rotate" id="rotate">
+      <p data-pt="GIRE O CELULAR<br>PARA JOGAR MELHOR" data-en="ROTATE YOUR PHONE<br>FOR A BETTER GAME">GIRE O CELULAR<br>PARA JOGAR MELHOR</p>
+      <button class="pbtn" id="rotate-ok" type="button" data-pt="JOGAR ASSIM MESMO" data-en="PLAY ANYWAY">JOGAR ASSIM MESMO</button>
+    </div>
+  </div>
+
+  <!-- Ordem importa: cada arquivo usa o anterior. Scripts comuns (sem módulos), assim também abrem com duplo clique. -->
+  <script src="js/lang.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/font.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

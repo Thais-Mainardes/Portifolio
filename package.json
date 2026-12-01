@@ -1,0 +1,14 @@
+{
+  "name": "portfolio-thais",
+  "private": true,
+  "description": "Portfólio da Thais Mainardes: site profissional + Modo Game. Código em TypeScript (src/) compilado para JavaScript puro.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "watch": "tsc -p tsconfig.json --watch",
+    "serve": "python3 -m http.server 8000",
+    "test": "tsc -p tsconfig.json && node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}

@@ -1,0 +1,127 @@
+/* =====================================================
+   MODO GAME | estilos da moldura, HUD e janelas retrô
+   Tudo usa "cqw" (1cqw = 1% da largura do palco), então
+   o texto e os botões escalam junto com o jogo.
+   ===================================================== */
+:root {
+  --bg: #05040c;
+  --pink: #ff4fa3;
+  --pink-soft: #ffc2e2;
+  --pink-pale: #ffe3f1;
+  --green: #22c55e;
+  --green-hot: #2dd36f;
+  --lime: #7dffb0;
+  --yellow: #FFD60A;
+  --ink: #3b0d3a;
+  --px: 'Press Start 2P', ui-monospace, Menlo, Consolas, monospace;
+  --mono: 'VT323', ui-monospace, Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); overflow: hidden; color: #fff; }
+body { display: grid; place-items: center; }
+
+/* Palco 16:9 que cabe em qualquer tela */
+.stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); width: min(100vw, calc(100dvh * 16 / 9));
+  aspect-ratio: 16 / 9; container-type: inline-size; background: #000; overflow: hidden; user-select: none; -webkit-user-select: none; }
+#screen { display: block; width: 100%; height: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: .35cqw solid var(--yellow); outline-offset: .2cqw; }
+
+/* ---------- HUD ---------- */
+.hud { position: absolute; inset: 0; pointer-events: none; font: 1.7cqw/1.6 var(--px); color: var(--pink); text-shadow: .2cqw .2cqw 0 #000; }
+.hud b { color: var(--lime); font-weight: 400; }
+.hud__left { position: absolute; left: 2.6cqw; top: 2.2cqw; }
+.hud__sub { color: var(--yellow); margin-top: .6cqw; font-size: 1.4cqw; }
+.hud__sub b { color: #fff; }
+.hud__right { position: absolute; right: 2.6cqw; top: 2cqw; display: flex; align-items: center; gap: 1cqw; }
+.heart { width: 2.2cqw; height: 2cqw; background: var(--pink); clip-path: polygon(0 20%, 20% 0, 50% 20%, 80% 0, 100% 20%, 100% 50%, 50% 100%, 0 50%); }
+.bar { width: 11cqw; height: 1.5cqw; background: #1a1a2e; border: .25cqw solid #fff; }
+.bar i { display: block; height: 100%; width: 0; background: var(--green-hot); transition: width .5s steps(8); }
+.hud__tools { position: absolute; right: 2.6cqw; top: 5.4cqw; display: flex; gap: .8cqw; pointer-events: auto; }
+.tool { font: 1.3cqw var(--px); color: #fff; background: rgba(0, 0, 0, .55); border: .25cqw solid var(--pink); padding: .6cqw .9cqw; cursor: pointer; }
+.tool[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+.hint { position: absolute; left: 0; right: 0; bottom: 1.6cqw; text-align: center; font-size: 1.35cqw; color: #fff; animation: fade 1s 7s forwards; }
+@keyframes fade { to { opacity: 0; } }
+
+/* ---------- Tela inicial ---------- */
+.title { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 4.5cqw; }
+.title__frame { width: 84%; height: 36cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5cqw;
+  border: .35cqw solid var(--green); border-radius: 3cqw; background: #06050d; box-shadow: 0 0 3cqw rgba(34, 197, 94, .35); }
+.title__year { font: 5.6cqw/1 var(--px); color: #f6f08a; text-shadow: .45cqw .45cqw 0 var(--green-hot); }
+.title__name { font: 7.4cqw/1 var(--px); color: var(--pink); text-shadow: .5cqw .5cqw 0 var(--green-hot); }
+.title__sub { font: 1.6cqw var(--px); color: var(--lime); margin-top: .5cqw; }
+
+/* Botão pixel (START / CONTINUAR / ações) */
+.pbtn { font: 2cqw var(--px); color: #04210f; background: var(--green-hot); border: 0; border-radius: .7cqw; padding: 1.1cqw 2.2cqw; cursor: pointer;
+  box-shadow: 0 .5cqw 0 #14803f, 0 .5cqw 0 .25cqw #000; text-decoration: none; display: inline-block; }
+.pbtn:hover { background: var(--lime); }
+.pbtn:active { transform: translateY(.4cqw); box-shadow: 0 .1cqw 0 #14803f, 0 .1cqw 0 .25cqw #000; }
+.pbtn--start { font-size: 2.6cqw; animation: blink 1.1s steps(2) infinite; }
+.pbtn--pink { background: var(--pink); color: #fff; box-shadow: 0 .5cqw 0 #a3125f, 0 .5cqw 0 .25cqw #000; }
+.pbtn--pink:hover { background: #ff7ab9; }
+.pbtn--yellow { background: var(--yellow); color: #1a1500; box-shadow: 0 .5cqw 0 #b89500, 0 .5cqw 0 .25cqw #000; }
+.pbtn--yellow:hover { background: #ffe34d; }
+@keyframes blink { 50% { filter: brightness(.7); } }
+
+/* ---------- Aviso (toast) ---------- */
+.toast { position: absolute; left: 50%; top: 9cqw; transform: translate(-50%, -2cqw); max-width: 70%; text-align: center; font: 1.6cqw/1.7 var(--px);
+  color: #04210f; background: var(--lime); border: .3cqw solid #000; padding: 1cqw 1.6cqw; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Janela retrô rosa ---------- */
+.win { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 72cqw; max-height: 47cqw; display: flex; flex-direction: column;
+  background: var(--pink-soft); border: .4cqw solid var(--pink); box-shadow: .9cqw .9cqw 0 #000, inset 0 0 0 .3cqw #fff3fa; color: var(--ink); z-index: 5; }
+.win__bar { display: flex; align-items: center; gap: 1cqw; background: var(--pink); padding: .7cqw 1cqw; }
+.win__dots { width: 3.2cqw; height: 1.2cqw; background: repeating-linear-gradient(90deg, #fff 0 .8cqw, transparent .8cqw 1.2cqw); opacity: .85; }
+.win__bar h2 { flex: 1; font: 1.6cqw/1.4 var(--px); color: #fff; text-align: center; text-shadow: .15cqw .15cqw 0 #a3125f; }
+.win__close { font: 1.2cqw var(--px); color: var(--ink); background: #fff3fa; border: .2cqw solid var(--ink); padding: .4cqw .8cqw; cursor: pointer; }
+.win__body { padding: 1.6cqw 2cqw; overflow-y: auto; font: clamp(17px, 2.6cqw, 36px)/1.22 var(--mono); }
+.win__foot { padding: 1cqw; display: flex; justify-content: center; gap: 1.4cqw; flex-wrap: wrap; background: #ffd9ec; border-top: .25cqw dashed var(--pink); }
+.win__foot .pbtn { font-size: 1.7cqw; padding: .8cqw 1.8cqw; }
+.win h3 { font: 1.75cqw/1.5 var(--px); color: #c2186b; margin: 1.1cqw 0 .5cqw; }
+.win h3:first-child { margin-top: 0; }
+.win p { margin: .35em 0; }
+.win a { color: #a3125f; font-weight: 700; }
+.win a:hover { background: var(--yellow); }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: .15em 1em; }
+.kv dt { color: #c2186b; font-weight: 700; }
+.pchip { display: inline-block; margin: .3em .35em 0 0; padding: 0 .55em; background: #fff; border: .2cqw solid var(--pink); border-radius: .5em; }
+.quest { border-left: .45cqw solid var(--pink); padding-left: 1cqw; margin: .8em 0; }
+.quest small { color: #8a1a58; display: block; }
+.quest strong { font-size: 1.1em; }
+.mission { border: .25cqw dashed var(--pink); background: var(--pink-pale); padding: .5em .8em; margin: .6em 0; }
+.mission strong { word-break: break-word; }
+.links { display: grid; gap: .5em; }
+.links a, .big-cv { display: block; padding: .45em .8em; background: #fff; border: .25cqw solid var(--pink); text-decoration: none; }
+.big-cv { background: var(--yellow); border-color: var(--ink); text-align: center; font-size: 1.15em; }
+.center { text-align: center; }
+
+/* ---------- Atalho para sair do jogo ---------- */
+.skip { position: absolute; left: 2.6cqw; bottom: 1.6cqw; font: 1.25cqw var(--px); color: #fff; background: rgba(0, 0, 0, .6); border: .2cqw solid #555; padding: .6cqw .9cqw; text-decoration: none; z-index: 4; }
+.skip:hover { border-color: var(--yellow); color: var(--yellow); }
+
+/* ---------- Controles de toque ---------- */
+.touch { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; padding: 1.6cqw 1.5cqw; pointer-events: none; z-index: 3; }
+.touch.on { display: none; }
+@media (pointer: coarse) { .touch.on { display: flex; } .skip { display: none; } .hint { display: none; } }
+.touch__pad { display: flex; gap: 1.6cqw; }
+.tbtn { pointer-events: auto; touch-action: none; width: 8.5cqw; height: 8.5cqw; border-radius: 50%; border: .35cqw solid var(--pink); background: rgba(255, 79, 163, .14); color: #fff; font: 3cqw var(--px); }
+.tbtn:active { background: rgba(255, 79, 163, .55); }
+.tbtn--act { border-color: var(--green-hot); background: rgba(45, 211, 111, .2); font-size: 2.4cqw; }
+.tbtn--jump { border-color: var(--yellow); background: rgba(255, 214, 10, .2); }
+
+@media (prefers-reduced-motion: reduce) { .pbtn--start, .hint { animation: none; } .bar i, .toast { transition: none; } }
+
+/* ---------- Aviso: celular na vertical ---------- */
+.rotate { position: absolute; inset: 0; z-index: 9; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 4cqw; padding: 8cqw; text-align: center;
+  background: rgba(5, 4, 12, .94); font: 3.2cqw/1.7 var(--px); color: var(--lime); }
+.rotate .pbtn { font-size: 2.6cqw; }
+@media (orientation: portrait) and (pointer: coarse) { .rotate:not(.off) { display: flex; } }
+
+/* Com uma janela aberta, os botões de toque saem da frente */
+.stage:has(.win:not([hidden])) .touch { visibility: hidden; }
+
+/* conquistas */
+.ach { opacity: .5; }
+.ach.is-on { opacity: 1; }
+.ach small { display: block; }
